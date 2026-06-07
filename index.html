@@ -1,0 +1,463 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie Date Proposal ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#ffd6e7;
+}
+
+/* PAGES */
+
+.page{
+    width:100vw;
+    height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    position:relative;
+}
+
+.active{
+    display:flex;
+}
+
+/* PAGE 1 */
+
+#page1{
+    background:#ffd6e7;
+}
+
+.greeting{
+    font-size:4rem;
+    color:#ff4d88;
+    font-weight:bold;
+    z-index:2;
+}
+
+/* FLOATING HEARTS */
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    color:red;
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+/* PAGE 2 */
+
+#page2{
+    background:#ffe4ef;
+}
+
+.question{
+    font-size:2.5rem;
+    color:#ff4d88;
+    margin-bottom:30px;
+    padding:20px;
+}
+
+.button-container{
+    display:flex;
+    gap:20px;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    margin-top:20px;
+}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    font-size:1.2rem;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.yes{
+    background:#ff4d88;
+    color:white;
+}
+
+.yes:hover{
+    transform:scale(1.1);
+}
+
+.no{
+    background:white;
+    color:#ff4d88;
+    border:2px solid #ff4d88;
+    position:relative;
+}
+
+/* AGREEMENT */
+
+#agreementPage{
+    background:#f5edd8;
+    padding:20px;
+}
+
+.paper{
+    background:#fffef8;
+    width:min(800px,90%);
+    padding:40px;
+    border:2px solid #d6c9a5;
+    border-radius:10px;
+    box-shadow:0 0 20px rgba(0,0,0,0.15);
+    text-align:left;
+    line-height:2;
+    background-image:
+    repeating-linear-gradient(
+        white,
+        white 30px,
+        #d7e8ff 31px
+    );
+}
+
+.paper h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#444;
+}
+
+.signature{
+    margin-top:30px;
+}
+
+.signature input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-bottom:2px solid #555;
+    background:transparent;
+    font-size:1rem;
+}
+
+.agree-btn{
+    margin-top:25px;
+    background:#28a745;
+    color:white;
+    font-size:1.3rem;
+}
+
+/* FINAL PAGE */
+
+#finalPage{
+    background:#ffd6e7;
+}
+
+.finalText{
+    font-size:4rem;
+    color:#ff2d75;
+    font-weight:bold;
+    animation:pulse 1.5s infinite;
+    z-index:2;
+}
+
+.confirmed{
+    margin-top:20px;
+    font-size:2rem;
+    color:#ff4d88;
+    z-index:2;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+}
+
+/* FINAL HEARTS */
+
+.final-heart{
+    position:absolute;
+    color:red;
+    pointer-events:none;
+    animation:finalFloat linear infinite;
+    z-index:1;
+}
+
+@keyframes finalFloat{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="page1">
+
+    <div id="heartContainer"></div>
+
+    <div class="greeting">
+        Hii Bebuuu ❤️
+    </div>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" id="page2">
+
+    <div class="question">
+        Will You Go On A Movie Date With Me Cutieee? 🍿💕
+    </div>
+
+    <div class="button-container">
+
+        <button class="yes" onclick="showAgreement()">
+            YES 💖
+        </button>
+
+        <button class="no" id="noBtn">
+            NO 😒
+        </button>
+
+    </div>
+
+</div>
+
+<!-- AGREEMENT -->
+
+<div class="page" id="agreementPage">
+
+    <div class="paper">
+
+        <h2>MOVIE DATE AGREEMENT</h2>
+
+        <p>
+        I, Nikhil Verma, hereby voluntarily and willingly agree
+        to attend a movie date with my cute girlfriend.
+        </p>
+
+        <p>
+        I acknowledge that this agreement includes but is not
+        limited to:
+        </p>
+
+        <ul>
+            <li>having romantic moments together🍿</li>
+            <li>Watching the movie together 🎬</li>
+            <li>Holding hands if ❤️</li>
+            <li>Creating cute memories 💕</li>
+            <li>Giving maximum attention and time to my girlfriend 🥰</li>
+        </ul>
+
+        <p>
+        By signing below, I confirm that this agreement is
+        accepted without force, pressure, or hesitation and with my free willingness for all the love I have for my girlfriend
+        </p>
+
+        <div class="signature">
+            Signature:
+            <input type="text" placeholder="Type your full name">
+        </div>
+
+        <center>
+            <button class="agree-btn" onclick="showFinal()">
+                ✔ Consent Given
+            </button>
+        </center>
+
+    </div>
+
+</div>
+
+<!-- FINAL PAGE -->
+
+<div class="page" id="finalPage">
+
+    <div id="finalHearts"></div>
+
+    <div class="finalText">
+        ❤️ Love You Baby ❤️
+    </div>
+
+    <div class="confirmed">
+        🎬 Movie Date Confirmed 🎬
+    </div>
+
+</div>
+
+<script>
+
+/* PAGE 1 HEARTS */
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (20 + Math.random()*40) + "px";
+    heart.style.animationDuration = (3 + Math.random()*5) + "s";
+
+    document.getElementById("heartContainer").appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+}
+
+setInterval(createHeart,300);
+
+/* CHANGE PAGE AFTER 2 SEC */
+
+setTimeout(()=>{
+
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+
+},2000);
+
+/* YES */
+
+function showAgreement(){
+
+    document.getElementById("page2").classList.remove("active");
+    document.getElementById("agreementPage").classList.add("active");
+
+}
+
+/* NO BUTTON */
+
+const noBtn = document.getElementById('noBtn');
+
+const messages = [
+    'wht ? why? 🥺',
+    'bebuuu? 😭',
+    'please bebuu 💕',
+    'bebbbbbuuuuuuu ❤️',
+    'you cant say no 😝'
+];
+
+let count = 0;
+let activated = false;
+
+function moveButton(){
+
+    noBtn.style.position = "fixed";
+
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    if(count < messages.length){
+        noBtn.innerText = messages[count];
+        count++;
+    }
+}
+
+noBtn.addEventListener('click', function(){
+
+    if(!activated){
+
+        activated = true;
+
+        noBtn.innerText = "wht ? why? 🥺";
+
+        count = 1;
+
+        setTimeout(()=>{
+            noBtn.style.position = "fixed";
+        },100);
+
+        noBtn.addEventListener('mouseover', moveButton);
+
+    }else{
+
+        moveButton();
+
+    }
+
+});
+
+/* FINAL PAGE */
+
+function showFinal(){
+
+    alert('Take a SS and send it to ur beautiful gf 💖');
+
+    document.getElementById('agreementPage').classList.remove('active');
+    document.getElementById('finalPage').classList.add('active');
+
+    startFinalHearts();
+}
+
+function startFinalHearts(){
+
+    setInterval(()=>{
+
+        const heart = document.createElement('div');
+
+        heart.classList.add('final-heart');
+
+        heart.innerHTML = '❤️';
+
+        heart.style.left = Math.random()*100 + 'vw';
+
+        heart.style.fontSize =
+            (20 + Math.random()*40) + 'px';
+
+        heart.style.animationDuration =
+            (4 + Math.random()*3) + 's';
+
+        document.getElementById('finalPage')
+            .appendChild(heart);
+
+        setTimeout(()=>{
+            heart.remove();
+        },7000);
+
+    },250);
+
+}
+
+</script>
+
+</body>
+</html>
+```
